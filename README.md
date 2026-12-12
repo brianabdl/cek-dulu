@@ -1,77 +1,71 @@
+<div align="center">
+
 # Cek Dulu
 
-Aplikasi web responsif berbahasa Indonesia untuk membantu masyarakat memeriksa pesan, screenshot, atau tautan yang mencurigakan sebelum mengklik, membalas, atau mentransfer uang.
+Pemeriksa pesan, screenshot, dan tautan mencurigakan berbahasa Indonesia.
 
-## Fitur Utama
+![React](https://img.shields.io/badge/React-19-1D4ED8?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-475467?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-101828?style=flat-square&logo=express&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-475467?style=flat-square&logo=nodedotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-475467?style=flat-square)
 
-- **Input Screenshot & Teks/Link**: Mendukung drag-and-drop, pemilihan berkas (PNG/JPG/WebP, maks. 5 MB), serta tempel langsung (`Ctrl+V` / `Cmd+V`).
-- **Hasil Terstruktur & Tenang**: Empat tingkat penilaian (*Bahaya Tinggi*, *Perlu Hati-Hati*, *Belum Ditemukan Tanda Bahaya*, dan *Tidak bisa dinilai*) tanpa klaim "100% aman" dan tanpa warna hijau "aman".
-- **Penjelasan Berbasis Kutipan**: Menyoroti hingga 3 tanda bahaya beserta kutipan langsung dari pesan; daftar boleh kosong untuk risiko rendah agar tidak mengada-ada.
-- **Pembacaan Suara ("Dengarkan")**: Menggunakan Gemini TTS di server untuk membacakan ringkasan hasil pendek dalam Bahasa Indonesia yang natural.
-- **Salin Peringatan**: Membuat ringkasan peringatan yang aman dibagikan ke keluarga/grup WA tanpa tautan aktif berbahaya.
-- **Panduan Darurat**: Panel geser berisi langkah pemulihan (instal `.apk`, klik link/isi data, transfer/OTP) dan kontak resmi Indonesia (OJK/IASC `iasc.ojk.go.id` / `157` / WA `081 157 157 157`, CekRekening `cekrekening.id`, dan Aduan Nomor `aduannomor.id`).
-- **Coba Contoh Otomatis**: Tiga contoh kasus nyata (*Kurir paket .apk*, *Link bank palsu*, dan *Undian berhadiah*) yang langsung menjalankan pemeriksaan saat diklik.
+</div>
 
-## Privasi & Keamanan
+---
 
-- **Tidak menyimpan pesan**: Pesan diproses oleh Google Gemini untuk diperiksa dan tidak disimpan oleh Cek Dulu. Tidak ada akun, database, atau riwayat pesan di `localStorage`.
-- **Tanpa pencatatan isi pesan**: Server tidak pernah mencatat (*log*) teks, tautan, gambar, maupun ringkasan suara pengguna.
-- **Kunci API khusus di server**: Seluruh panggilan ke Google Gemini dijalankan melalui route server (`/api/analyze` dan `/api/speak`).
-- **Tahan *prompt injection***: Seluruh isi pesan dan tulisan dalam gambar diperlakukan strictly sebagai data tidak tepercaya; tautan tidak pernah dibuka atau diakses server.
-- **Rate limiting per-IP**: Express dikonfigurasi dengan `app.set('trust proxy', 1)` dan membatasi `/api/analyze` maupun `/api/speak` maksimal **20 permintaan per menit per IP**.
+Cek Dulu membantu pengguna awam menilai pesan WhatsApp, SMS, email, atau tautan yang diragukan dengan penjelasan sederhana, tanpa akun dan tanpa menyimpan pesan.
 
-## Struktur Utama
+## Fitur
 
-- `server.ts` — Server Express untuk API `/api/analyze` (`gemini-4-hydrogen`, `ThinkingLevel.LOW`), `/api/speak` (`gemini-3.8-flash-lite-tts` via `v1beta`), rate limiting, dan penyajian Vite/aset produksi.
-- `src/App.tsx` — Orkestrasi state, tempel gambar global `Ctrl+V`, permintaan API, dan kontrol audio.
-- `src/components/` — Komponen antarmuka modular (`Header`, `InputPanel`, `ResultPanel`, `SampleCards`, `EmergencyModal`).
-- `src/data/content.ts` — Data contoh pesan, visual risiko netral, langkah darurat, dan kontak resmi Indonesia.
-- `src/types.ts` — Tipe TypeScript bersama antara frontend dan server.
+- Input melalui screenshot (drag-and-drop, unggah berkas PNG/JPG/WebP maks. 5 MB, atau `Ctrl+V`) dan teks atau tautan.
+- Empat status hasil yang jujur: Bahaya Tinggi, Perlu Hati-Hati, Belum Ditemukan Tanda Bahaya, dan Tidak bisa dinilai.
+- Kutipan hingga tiga tanda bahaya langsung dari isi pesan, atau daftar kosong untuk risiko rendah agar tidak mengada-ada.
+- Pembacaan suara Bahasa Indonesia dari server (`gemini-3.8-flash-lite-tts`), tombol salin peringatan tanpa tautan aktif, dan tiga contoh kasus otomatis.
+- Panel Panduan Darurat untuk kasus instal `.apk`, klik tautan, dan transfer/OTP beserta kanal resmi Indonesia: [IASC OJK](https://iasc.ojk.go.id) (157 · WhatsApp `081 157 157 157` · `konsumen@ojk.go.id`), [CekRekening](https://cekrekening.id), dan [Aduan Nomor](https://aduannomor.id).
+- Aksesibilitas penuh: navigasi keyboard, cincin fokus jelas, kontras WCAG AA, tinggi tombol minimal 48px, tanpa warna hijau "aman".
 
-## Menjalankan Secara Lokal
+## Menjalankan Lokal
 
-### Prasyarat
-
-- Node.js **22+**
-- Kunci API Google Gemini (`GEMINI_API_KEY`)
-
-### Langkah Setup
+Membutuhkan Node.js 22+ dan kunci API Google Gemini.
 
 ```bash
 npm install
-cp .env.example .env
-# Isi GEMINI_API_KEY pada file .env
-npm run dev
+cp .env.example .env   # isi GEMINI_API_KEY
+npm run dev            # http://localhost:3000
 ```
 
-Aplikasi berjalan di `http://localhost:3000`.
-
-### Perintah Pemeriksaan
-
-```bash
-npm run lint    # TypeScript type-check (tsc --noEmit)
-npm run build   # Build produksi Vite ke dist/
-node --check server.ts
-```
-
-## Endpoint API
-
-| Method | Path | Deskripsi | Batas |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/analyze` | Analisis multimodal teks (`mode: "text"`) atau gambar (`mode: "image"`) menjadi JSON terstruktur. | 20 req / menit / IP · teks maks. 8.000 karakter · gambar maks. 5 MB |
-| `POST` | `/api/speak` | Menghasilkan audio WAV (`24kHz mono`) khusus dari ringkasan hasil pendek terstruktur. | 20 req / menit / IP · naskah disusun di server maks. 500 karakter |
+| Perintah | Kegunaan |
+| :--- | :--- |
+| `npm run lint` | Pemeriksaan tipe TypeScript (`tsc --noEmit`) |
+| `npm run build` | Build produksi frontend ke `dist/` |
+| `node --check server.ts` | Pemeriksaan sintaks server |
+| `npm start` | Menjalankan server produksi (`node server.ts`) |
 
 ## Variabel Lingkungan
 
-Lihat `.env.example`:
+| Variabel | Wajib | Keterangan |
+| :--- | :---: | :--- |
+| `GEMINI_API_KEY` | Ya | Kunci API Google Gemini (hanya dibaca di server) |
+| `APP_URL` | Tidak | URL publik layanan |
+| `PORT` | Tidak | Port HTTP server (default `3000`) |
 
-- `GEMINI_API_KEY` *(wajib)* — Kunci API Google Gemini (hanya dibaca di server).
-- `APP_URL` *(opsional)* — URL publik aplikasi.
-- `PORT` *(opsional, default `3000`)* — Port server HTTP.
+## API
 
-## Deployment ke Google Cloud Run
+| Endpoint | Fungsi | Batas |
+| :--- | :--- | :--- |
+| `POST /api/analyze` | Analisis multimodal teks atau gambar (`gemini-4-hydrogen`, `ThinkingLevel.LOW`) | 20 req/menit/IP · teks 8.000 karakter · gambar 5 MB |
+| `POST /api/speak` | Audio WAV 24kHz mono dari ringkasan hasil terstruktur pendek | 20 req/menit/IP · naskah server maks. 500 karakter |
 
-Rekomendasi konfigurasi deployment (termasuk batas *max instances* `2` agar pembatasan laju memori tetap efektif):
+## Privasi & Keamanan
+
+- Pesan diproses oleh Google Gemini untuk diperiksa dan tidak disimpan oleh Cek Dulu.
+- Server tidak menulis unggahan ke disk, tidak menggunakan database, dan tidak mencatat isi pesan, gambar, tautan, maupun teks suara ke log.
+- Konten pengguna diperlakukan sebagai data tidak tepercaya dengan pertahanan *prompt injection*; tautan tidak pernah dibuka oleh server.
+- Express memakai `app.set('trust proxy', 1)` untuk pembatasan laju per-IP yang akurat di balik proxy.
+
+## Deploy ke Cloud Run
 
 ```bash
 gcloud run deploy cek-dulu \
@@ -84,8 +78,16 @@ gcloud run deploy cek-dulu \
   --allow-unauthenticated
 ```
 
-*(Pastikan secret `GEMINI_API_KEY` sudah tersedia di Secret Manager pada proyek Cloud Run Anda.)*
+## Struktur
 
-## Lisensi
+```text
+server.ts          Server Express, rate limiter, integrasi Gemini & TTS
+src/App.tsx        Orkestrasi state, paste Ctrl+V, pemutar audio
+src/components/    Header, InputPanel, ResultPanel, SampleCards, EmergencyModal
+src/data/          Contoh pesan, visual risiko, kontak resmi Indonesia
+src/types.ts       Tipe data bersama
+```
 
-[MIT](LICENSE)
+## Kontribusi & Lisensi
+
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi dan [SECURITY.md](SECURITY.md) untuk kebijakan keamanan. Berlisensi [MIT](LICENSE).
