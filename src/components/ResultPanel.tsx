@@ -30,7 +30,7 @@ interface ResultPanelProps {
 }
 
 function RiskIcon({ level, color }: { level: RiskLevel; color: string }) {
-  const iconProps = { className: 'h-7 w-7 shrink-0', strokeWidth: 2.2, style: { color } };
+  const iconProps = { className: 'h-7 w-7 shrink-0', strokeWidth: 2.1, style: { color } };
   switch (level) {
     case 'high':
       return <ShieldAlert {...iconProps} aria-hidden="true" />;
@@ -41,6 +41,80 @@ function RiskIcon({ level, color }: { level: RiskLevel; color: string }) {
     case 'unassessable':
       return <HelpCircle {...iconProps} aria-hidden="true" />;
   }
+}
+
+export function HowItWorks() {
+  return (
+    <section
+      aria-labelledby="how-it-works-heading"
+      className="mt-14"
+    >
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+        <h2
+          id="how-it-works-heading"
+          className="text-[22px] font-bold tracking-[-0.02em] text-[#101828]"
+        >
+          Cara kerja
+        </h2>
+        <p className="text-[15px] text-[#475467]">
+          Tidak ada pemeriksaan otomatis yang menjamin pesan 100% aman.
+        </p>
+      </div>
+
+      <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+        <li className="flex flex-col gap-2">
+          <div className="flex items-baseline gap-3">
+            <span
+              className="text-[22px] font-bold leading-none text-[#1D4ED8] tabular-nums"
+              aria-hidden="true"
+            >
+              1
+            </span>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-[#101828]">
+              Masukkan screenshot atau teks
+            </h3>
+          </div>
+          <p className="text-[16px] leading-[1.55] text-[#475467]">
+            Pilih gambar percakapan, tempel dengan Ctrl+V, atau salin teks pesan dan tautan ke kolom di atas.
+          </p>
+        </li>
+
+        <li className="flex flex-col gap-2">
+          <div className="flex items-baseline gap-3">
+            <span
+              className="text-[22px] font-bold leading-none text-[#1D4ED8] tabular-nums"
+              aria-hidden="true"
+            >
+              2
+            </span>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-[#101828]">
+              Baca bagian yang mencurigakan
+            </h3>
+          </div>
+          <p className="text-[16px] leading-[1.55] text-[#475467]">
+            Pola penipuan dijelaskan lewat kutipan kata langsung dari pesan, tanpa pernah membuka tautan di dalamnya.
+          </p>
+        </li>
+
+        <li className="flex flex-col gap-2">
+          <div className="flex items-baseline gap-3">
+            <span
+              className="text-[22px] font-bold leading-none text-[#1D4ED8] tabular-nums"
+              aria-hidden="true"
+            >
+              3
+            </span>
+            <h3 className="text-[18px] font-semibold leading-[1.3] text-[#101828]">
+              Ambil langkah yang tepat
+            </h3>
+          </div>
+          <p className="text-[16px] leading-[1.55] text-[#475467]">
+            Dengarkan hasil lewat suara, salin peringatan untuk keluarga, atau buka panduan darurat jika sudah terlanjur klik.
+          </p>
+        </li>
+      </ol>
+    </section>
+  );
 }
 
 export function ResultPanel({
@@ -57,80 +131,7 @@ export function ResultPanel({
   copiedWarning,
 }: ResultPanelProps) {
   if (status === 'idle') {
-    return (
-      <section
-        aria-label="Cara kerja Cek Dulu"
-        className="flex h-full flex-col justify-between rounded-[12px] border border-[#E4E7EC] bg-[#FFFFFF] p-6"
-      >
-        <div>
-          <h2 className="text-[22px] font-bold tracking-[-0.015em] text-[#101828]">
-            Hasil pemeriksaan akan muncul di sini
-          </h2>
-          <p className="mt-2 text-[17px] text-[#475467]">
-            Tiga langkah sederhana sebelum kamu membalas atau menekan tautan.
-          </p>
-
-          <ol className="mt-8 space-y-6">
-            <li className="flex items-start gap-4">
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EFF6FF] text-[16px] font-bold text-[#1D4ED8] tabular-nums"
-                aria-hidden="true"
-              >
-                1
-              </span>
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#101828]">
-                  Masukkan screenshot atau teks
-                </h3>
-                <p className="mt-1 text-[16px] text-[#475467]">
-                  Unggah gambar percakapan, tempel dengan Ctrl+V, atau salin teks pesan dan tautan ke kolom kiri.
-                </p>
-              </div>
-            </li>
-
-            <li className="flex items-start gap-4">
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EFF6FF] text-[16px] font-bold text-[#1D4ED8] tabular-nums"
-                aria-hidden="true"
-              >
-                2
-              </span>
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#101828]">
-                  Lihat tanda-tanda yang perlu diwaspadai
-                </h3>
-                <p className="mt-1 text-[16px] text-[#475467]">
-                  Cek Dulu menyoroti kata atau pola yang sering dipakai penipu tanpa membuka tautan di dalamnya.
-                </p>
-              </div>
-            </li>
-
-            <li className="flex items-start gap-4">
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EFF6FF] text-[16px] font-bold text-[#1D4ED8] tabular-nums"
-                aria-hidden="true"
-              >
-                3
-              </span>
-              <div>
-                <h3 className="text-[18px] font-semibold text-[#101828]">
-                  Ikuti langkah yang tenang dan jelas
-                </h3>
-                <p className="mt-1 text-[16px] text-[#475467]">
-                  Dengarkan hasilnya lewat suara, salin peringatan untuk keluarga, atau buka panduan jika sudah terlanjur klik.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div className="mt-8 border-t border-[#E4E7EC] pt-5">
-          <p className="text-[15px] text-[#475467]">
-            Ingat: tidak ada pemeriksaan yang bisa menjamin sebuah pesan 100% aman. Jika ragu, selalu cek lewat aplikasi atau nomor resmi.
-          </p>
-        </div>
-      </section>
-    );
+    return null;
   }
 
   if (status === 'loading') {
@@ -139,30 +140,28 @@ export function ResultPanel({
         aria-live="polite"
         aria-busy="true"
         aria-label="Sedang memeriksa pesan"
-        className="flex h-full flex-col rounded-[12px] border border-[#E4E7EC] bg-[#FFFFFF] p-6"
+        className="mx-auto mt-8 flex w-full max-w-[760px] flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF]"
       >
-        <div className="mb-6 flex items-center gap-3 text-[18px] font-semibold text-[#1D4ED8]">
-          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-[#E2E6EC] bg-[#F7F8FA] px-6 py-5 text-[17px] font-semibold text-[#1D4ED8] sm:px-8">
+          <Loader2 className="h-5 w-5 animate-spin shrink-0" aria-hidden="true" />
           <span>Sedang memeriksa...</span>
         </div>
 
-        <div className="space-y-6 animate-pulse" aria-hidden="true">
-          <div className="h-[96px] w-full rounded-[12px] bg-[#F2F4F7]" />
+        <div className="space-y-6 p-6 sm:p-8 animate-pulse" aria-hidden="true">
           <div className="space-y-3">
-            <div className="h-5 w-28 rounded-[6px] bg-[#E4E7EC]" />
-            <div className="h-16 w-full rounded-[12px] bg-[#F2F4F7]" />
-            <div className="h-16 w-full rounded-[12px] bg-[#F2F4F7]" />
+            <div className="h-5 w-24 rounded-[4px] bg-[#E2E6EC]" />
+            <div className="h-14 w-full rounded-[8px] bg-[#F2F4F7]" />
+            <div className="h-14 w-full rounded-[8px] bg-[#F2F4F7]" />
           </div>
           <div className="space-y-3">
-            <div className="h-5 w-36 rounded-[6px] bg-[#E4E7EC]" />
-            <div className="h-5 w-11/12 rounded-[6px] bg-[#F2F4F7]" />
-            <div className="h-5 w-4/5 rounded-[6px] bg-[#F2F4F7]" />
-            <div className="h-5 w-5/6 rounded-[6px] bg-[#F2F4F7]" />
+            <div className="h-5 w-32 rounded-[4px] bg-[#E2E6EC]" />
+            <div className="h-5 w-3/4 rounded-[4px] bg-[#F2F4F7]" />
+            <div className="h-5 w-2/3 rounded-[4px] bg-[#F2F4F7]" />
           </div>
-          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
-            <div className="h-12 rounded-[12px] bg-[#F2F4F7]" />
-            <div className="h-12 rounded-[12px] bg-[#F2F4F7]" />
-            <div className="h-12 rounded-[12px] bg-[#F2F4F7]" />
+          <div className="flex flex-wrap gap-3 border-t border-[#E2E6EC] pt-6">
+            <div className="h-12 w-36 rounded-[10px] bg-[#F2F4F7]" />
+            <div className="h-12 w-40 rounded-[10px] bg-[#F2F4F7]" />
+            <div className="h-12 w-40 rounded-[10px] bg-[#F2F4F7]" />
           </div>
         </div>
       </section>
@@ -174,25 +173,24 @@ export function ResultPanel({
       <section
         role="alert"
         aria-label="Pemeriksaan gagal"
-        className="flex h-full flex-col items-start justify-center rounded-[12px] border border-[#FECDCA] bg-[#FFFFFF] p-6"
+        className="mx-auto mt-8 flex w-full max-w-[760px] flex-col items-start rounded-[12px] border border-[#F6C7C3] bg-[#FFFFFF] p-6 sm:p-8 animate-verdict"
       >
-        <div
-          className="mb-4 flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#FEF3F2] text-[#B42318]"
+        <AlertTriangle
+          className="mb-4 h-8 w-8 text-[#B42318]"
+          strokeWidth={2}
           aria-hidden="true"
-        >
-          <AlertTriangle className="h-6 w-6" strokeWidth={2.2} />
-        </div>
-        <h2 className="text-[22px] font-bold text-[#101828]">
-          Pemeriksaan belum berhasil
+        />
+        <h2 className="text-[22px] font-bold tracking-[-0.015em] text-[#101828]">
+          Pemeriksaan belum selesai
         </h2>
-        <p className="mt-2 text-[17px] leading-[1.55] text-[#475467]">
-          {errorMessage || 'Maaf, terjadi kendala saat memeriksa pesan ini. Silakan coba lagi.'}
+        <p className="mt-2 max-w-[60ch] text-[17px] leading-[1.55] text-[#475467]">
+          {errorMessage || 'Periksa koneksi internet lalu tekan Coba Lagi.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] bg-[#1D4ED8] px-5 text-[16px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#1E40AF] cursor-pointer"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] bg-[#1D4ED8] px-5 text-[16px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#1E40AF] cursor-pointer"
           >
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             Coba Lagi
@@ -200,7 +198,7 @@ export function ResultPanel({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-5 text-[16px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] border border-[#CBD2DC] bg-[#FFFFFF] px-5 text-[16px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Cek Pesan Lain
@@ -217,149 +215,157 @@ export function ResultPanel({
     <section
       aria-live="polite"
       aria-label={`Hasil pemeriksaan: ${result.riskLabel}`}
-      className="flex h-full flex-col rounded-[12px] border border-[#E4E7EC] bg-[#FFFFFF] p-6"
+      className="mx-auto mt-8 flex w-full max-w-[760px] flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF] animate-verdict"
     >
-      {/* 1. Large banner: icon + risk level + one-sentence verdict */}
+      {/* 1. Full-bleed verdict banner */}
       <div
-        className="rounded-[12px] border p-5"
+        className="border-b px-6 py-6 sm:px-8"
         style={{
           backgroundColor: visual.bg,
-          borderColor: visual.border,
+          borderBottomColor: visual.border,
         }}
       >
-        <div className="flex items-start gap-3.5">
+        <div className="flex items-start gap-4">
           <div className="mt-0.5 shrink-0">
             <RiskIcon level={result.riskLevel} color={visual.color} />
           </div>
           <div className="min-w-0">
             <p
-              className="text-[22px] font-bold leading-[1.25] tracking-[-0.015em]"
+              className="text-[24px] font-bold leading-[1.2] tracking-[-0.02em]"
               style={{ color: visual.color }}
             >
               {result.riskLabel}
             </p>
-            <p className="mt-1.5 text-[17px] leading-[1.5] text-[#101828]">
+            <p className="mt-2 max-w-[70ch] text-[18px] leading-[1.5] text-[#101828]">
               {result.verdict}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 2. "Kenapa?": up to 3 red flags, quoting suspicious words (empty allowed for low_signal) */}
-      <div className="mt-6">
-        <h2 className="text-[19px] font-bold text-[#101828]">Kenapa?</h2>
+      <div className="p-6 sm:p-8">
+        <div className="space-y-7">
+          {/* 2. "Kenapa?" */}
+          <div>
+            <h2 className="text-[19px] font-bold tracking-[-0.01em] text-[#101828]">
+              Kenapa?
+            </h2>
 
-        {result.redFlags.length > 0 ? (
-          <ul className="mt-3 space-y-3">
-            {result.redFlags.slice(0, 3).map((flag, idx) => (
-              <li
-                key={`${idx}-${flag.quotedText.slice(0, 16)}`}
-                className="rounded-[12px] border border-[#E4E7EC] bg-[#F7F8FA] p-4"
-              >
-                {flag.quotedText && (
-                  <p className="mb-1.5 text-[15px] font-semibold text-[#101828] break-words">
-                    “{flag.quotedText}”
-                  </p>
-                )}
-                <p className="text-[16px] leading-[1.5] text-[#475467]">
-                  {flag.explanation}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-2 rounded-[12px] border border-[#E4E7EC] bg-[#F7F8FA] p-4 text-[16px] leading-[1.5] text-[#475467]">
-            {result.riskLevel === 'unassessable'
-              ? 'Isi pesan atau gambar belum cukup jelas untuk menunjukkan tanda-tanda yang bisa dinilai.'
-              : 'Tidak terlihat tanda penipuan yang menonjol dari pesan ini. Meski begitu, tetap hati-hati dan pastikan lewat jalur resmi bila ragu.'}
+            {result.redFlags.length > 0 ? (
+              <ul className="mt-3 divide-y divide-[#E2E6EC] rounded-[10px] bg-[#F7F8FA] px-5">
+                {result.redFlags.slice(0, 3).map((flag, idx) => (
+                  <li key={`${idx}-${flag.quotedText.slice(0, 16)}`} className="py-4">
+                    {flag.quotedText && (
+                      <p className="mb-1 text-[16px] font-semibold leading-[1.45] text-[#101828] break-words">
+                        “{flag.quotedText}”
+                      </p>
+                    )}
+                    <p className="text-[16px] leading-[1.5] text-[#475467]">
+                      {flag.explanation}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 rounded-[10px] bg-[#F7F8FA] px-5 py-4 text-[16px] leading-[1.55] text-[#475467]">
+                {result.riskLevel === 'unassessable'
+                  ? 'Isi pesan atau gambar belum cukup jelas untuk menunjukkan tanda yang bisa dinilai.'
+                  : 'Tidak terlihat tanda penipuan yang menonjol dari pesan ini. Tetap periksa lewat jalur resmi bila ragu.'}
+              </p>
+            )}
+          </div>
+
+          {/* 3. "Lakukan ini" */}
+          <div>
+            <h2 className="text-[19px] font-bold tracking-[-0.01em] text-[#101828]">
+              Lakukan ini
+            </h2>
+            <ol className="mt-3 space-y-3">
+              {result.actions.map((action, idx) => (
+                <li
+                  key={`${idx}-${action.slice(0, 16)}`}
+                  className="grid grid-cols-[1.5rem_1fr] gap-3 text-[17px] leading-[1.5] text-[#101828]"
+                >
+                  <span
+                    className="font-bold text-[#1D4ED8] tabular-nums"
+                    aria-hidden="true"
+                  >
+                    {idx + 1}.
+                  </span>
+                  <span>{action}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        {/* 4. Action buttons */}
+        <div className="mt-8 flex flex-wrap gap-3 border-t border-[#E2E6EC] pt-6">
+          <button
+            type="button"
+            onClick={onToggleSpeak}
+            disabled={speakState === 'loading'}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-[#CBD2DC] bg-[#FFFFFF] px-5 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] disabled:opacity-70 cursor-pointer"
+          >
+            {speakState === 'loading' ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+                <span>Memuat suara</span>
+              </>
+            ) : speakState === 'playing' ? (
+              <>
+                <Square className="h-4 w-4 shrink-0 text-[#B42318]" aria-hidden="true" />
+                <span>Hentikan</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Dengarkan</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onCopyWarning}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-[#CBD2DC] bg-[#FFFFFF] px-5 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
+          >
+            {copiedWarning ? (
+              <>
+                <Check className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Tersalin</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Salin Peringatan</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-[#CBD2DC] bg-[#FFFFFF] px-5 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
+          >
+            <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Cek Pesan Lain</span>
+          </button>
+        </div>
+
+        {speakError && (
+          <p role="alert" className="mt-3 text-[15px] font-medium text-[#B42318]">
+            {speakError}
           </p>
         )}
       </div>
 
-      {/* 3. "Lakukan ini": numbered actions */}
-      <div className="mt-6">
-        <h2 className="text-[19px] font-bold text-[#101828]">Lakukan ini</h2>
-        <ol className="mt-3 space-y-2.5">
-          {result.actions.map((action, idx) => (
-            <li key={`${idx}-${action.slice(0, 16)}`} className="flex items-start gap-3 text-[16px] leading-[1.5] text-[#101828]">
-              <span
-                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F2F4F7] text-[13px] font-bold text-[#475467] tabular-nums"
-                aria-hidden="true"
-              >
-                {idx + 1}
-              </span>
-              <span>{action}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* 4. Action buttons: "Dengarkan", "Salin Peringatan", "Cek Pesan Lain" */}
-      <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#E4E7EC] pt-6 sm:grid-cols-3">
-        <button
-          type="button"
-          onClick={onToggleSpeak}
-          disabled={speakState === 'loading'}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] disabled:opacity-70 cursor-pointer"
-        >
-          {speakState === 'loading' ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
-              <span>Memuat...</span>
-            </>
-          ) : speakState === 'playing' ? (
-            <>
-              <Square className="h-4 w-4 shrink-0 text-[#B42318]" aria-hidden="true" />
-              <span>Hentikan</span>
-            </>
-          ) : (
-            <>
-              <Volume2 className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
-              <span>Dengarkan</span>
-            </>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={onCopyWarning}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
-        >
-          {copiedWarning ? (
-            <>
-              <Check className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
-              <span>Tersalin</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
-              <span>Salin Peringatan</span>
-            </>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
-        >
-          <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Cek Pesan Lain</span>
-        </button>
-      </div>
-
-      {speakError && (
-        <p role="alert" className="mt-3 text-[15px] font-medium text-[#B42318]">
-          {speakError}
-        </p>
-      )}
-
-      {/* 5. "Sudah terlanjur klik?" opens emergency steps */}
-      <div className="mt-5 flex items-center justify-between border-t border-[#E4E7EC] pt-4">
+      {/* 5. "Sudah terlanjur klik?" emergency band */}
+      <div className="border-t border-[#F6C7C3] bg-[#FEF3F2]/60 px-6 py-3 sm:px-8">
         <button
           type="button"
           onClick={() => onOpenEmergency(emergencyTab)}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] px-1 text-[16px] font-semibold text-[#B42318] underline-offset-4 transition-colors hover:underline cursor-pointer"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] text-[16px] font-semibold text-[#B42318] underline-offset-4 transition-colors hover:underline cursor-pointer"
         >
           <LifeBuoy className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>Sudah terlanjur klik? Buka langkah darurat</span>

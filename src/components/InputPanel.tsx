@@ -54,7 +54,6 @@ export function InputPanel({
     if (file) {
       onSelectImageFile(file);
     }
-    // Reset value so choosing the exact same file again still triggers onChange.
     event.target.value = '';
   };
 
@@ -95,7 +94,6 @@ export function InputPanel({
         onTextChange(clipboardText.slice(0, MAX_TEXT_CHARS));
       }
     } catch {
-      // Browser may block clipboard read without permission; focus textarea so user can press Ctrl+V.
       textAreaRef.current?.focus();
     }
   };
@@ -103,13 +101,13 @@ export function InputPanel({
   return (
     <section
       aria-label="Masukkan pesan untuk diperiksa"
-      className="flex h-full flex-col rounded-[12px] border border-[#E4E7EC] bg-[#FFFFFF] p-6"
+      className="mx-auto flex w-full max-w-[760px] flex-col rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF] p-6 sm:p-8"
     >
-      {/* Accessible mode tabs */}
+      {/* Centered editorial underline tabs */}
       <div
         role="tablist"
         aria-label="Pilih cara memeriksa pesan"
-        className="mb-6 grid grid-cols-2 gap-1 rounded-[12px] bg-[#F2F4F7] p-1"
+        className="mb-6 flex items-center justify-center gap-8 border-b border-[#E2E6EC]"
       >
         <button
           type="button"
@@ -118,14 +116,21 @@ export function InputPanel({
           aria-selected={mode === 'screenshot'}
           aria-controls="panel-screenshot"
           onClick={() => onModeChange('screenshot')}
-          className={`min-h-[48px] rounded-[8px] px-4 text-[16px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+          className={`relative min-h-[48px] pb-3 pt-1 text-[16px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
             mode === 'screenshot'
-              ? 'bg-[#FFFFFF] text-[#101828] border border-[#E4E7EC]'
+              ? 'text-[#1D4ED8]'
               : 'text-[#475467] hover:text-[#101828]'
           }`}
         >
           Screenshot
+          {mode === 'screenshot' && (
+            <span
+              className="absolute right-0 bottom-[-1px] left-0 h-[2px] bg-[#1D4ED8]"
+              aria-hidden="true"
+            />
+          )}
         </button>
+
         <button
           type="button"
           role="tab"
@@ -133,23 +138,29 @@ export function InputPanel({
           aria-selected={mode === 'text'}
           aria-controls="panel-text"
           onClick={() => onModeChange('text')}
-          className={`min-h-[48px] rounded-[8px] px-4 text-[16px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+          className={`relative min-h-[48px] pb-3 pt-1 text-[16px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
             mode === 'text'
-              ? 'bg-[#FFFFFF] text-[#101828] border border-[#E4E7EC]'
+              ? 'text-[#1D4ED8]'
               : 'text-[#475467] hover:text-[#101828]'
           }`}
         >
           Teks/Link
+          {mode === 'text' && (
+            <span
+              className="absolute right-0 bottom-[-1px] left-0 h-[2px] bg-[#1D4ED8]"
+              aria-hidden="true"
+            />
+          )}
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-col">
         {mode === 'screenshot' ? (
           <div
             role="tabpanel"
             id="panel-screenshot"
             aria-labelledby="tab-screenshot"
-            className="flex flex-1 flex-col"
+            className="flex flex-col"
           >
             <input
               ref={fileInputRef}
@@ -176,52 +187,48 @@ export function InputPanel({
                 role="button"
                 tabIndex={0}
                 aria-label="Unggah screenshot dengan tarik file, klik, atau tempel Ctrl+V"
-                className={`flex flex-1 min-h-[280px] flex-col items-center justify-center rounded-[12px] border-2 border-dashed p-6 text-center transition-colors cursor-pointer ${
+                className={`flex min-h-[224px] flex-col items-center justify-center rounded-[10px] border border-dashed px-6 py-10 text-center transition-colors cursor-pointer ${
                   isDragging
-                    ? 'border-[#1D4ED8] bg-[#EFF6FF]'
-                    : 'border-[#D0D5DD] bg-[#F7F8FA] hover:border-[#1D4ED8] hover:bg-[#EFF6FF]/50'
+                    ? 'border-[#1D4ED8] bg-[#EEF4FF]'
+                    : 'border-[#CBD2DC] bg-[#F7F8FA] hover:border-[#1D4ED8] hover:bg-[#EEF4FF]/50'
                 }`}
               >
-                <div
-                  className="mb-4 flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#FFFFFF] text-[#1D4ED8] border border-[#E4E7EC]"
+                <ImageUp
+                  className="mb-3.5 h-8 w-8 text-[#1D4ED8]"
+                  strokeWidth={1.9}
                   aria-hidden="true"
-                >
-                  <ImageUp className="h-6 w-6" strokeWidth={2} />
-                </div>
-                <p className="text-[18px] font-semibold text-[#101828]">
+                />
+                <p className="text-[19px] font-semibold leading-[1.35] text-[#101828]">
                   Tarik screenshot ke sini atau klik untuk memilih
                 </p>
                 <p className="mt-2 text-[16px] text-[#475467]">
                   Kamu juga bisa langsung tempel gambar dengan{' '}
-                  <kbd className="rounded-[6px] border border-[#D0D5DD] bg-[#FFFFFF] px-1.5 py-0.5 font-sans text-[14px] font-semibold text-[#101828]">
+                  <kbd className="rounded-[5px] border border-[#CBD2DC] bg-[#FFFFFF] px-1.5 py-0.5 font-sans text-[14px] font-semibold text-[#101828]">
                     Ctrl+V
                   </kbd>
-                </p>
-                <p className="mt-4 text-[14px] text-[#475467]">
-                  Format PNG, JPG, atau WebP · Maksimal 5 MB
+                  , format PNG, JPG, atau WebP (maks. 5 MB)
                 </p>
               </div>
             ) : (
-              <div className="flex flex-1 flex-col">
-                <div className="relative flex min-h-[240px] flex-1 items-center justify-center overflow-hidden rounded-[12px] border border-[#E4E7EC] bg-[#F7F8FA] p-2">
+              <div className="flex flex-col">
+                <div className="flex min-h-[220px] items-center justify-center overflow-hidden rounded-[10px] bg-[#F7F8FA] p-3">
                   <img
                     src={imageInput.dataUrl}
                     alt={`Pratinjau screenshot ${imageInput.fileName}`}
-                    className="max-h-[340px] w-auto max-w-full rounded-[8px] object-contain"
+                    className="max-h-[340px] w-auto max-w-full rounded-[6px] object-contain"
                   />
                 </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E6EC] pt-3">
                   <p className="min-w-0 truncate text-[15px] text-[#475467]">
                     <span className="font-semibold text-[#101828]">{imageInput.fileName}</span>{' '}
-                    <span aria-hidden="true">·</span>{' '}
-                    <span className="tabular-nums">{formatFileSize(imageInput.sizeBytes)}</span>
+                    <span className="tabular-nums">({formatFileSize(imageInput.sizeBytes)})</span>
                   </p>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isLoading}
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] border border-[#CBD2DC] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] disabled:opacity-50 cursor-pointer"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
                       Ganti
@@ -230,7 +237,7 @@ export function InputPanel({
                       type="button"
                       onClick={onClearImage}
                       disabled={isLoading}
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#B42318] whitespace-nowrap transition-colors hover:bg-[#FEF3F2] disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-3 text-[15px] font-semibold text-[#B42318] whitespace-nowrap transition-colors hover:bg-[#FEF3F2] disabled:opacity-50 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       Hapus
@@ -245,10 +252,13 @@ export function InputPanel({
             role="tabpanel"
             id="panel-text"
             aria-labelledby="tab-text"
-            className="flex flex-1 flex-col"
+            className="flex flex-col"
           >
-            <label htmlFor="message-textarea" className="mb-2 text-[16px] font-semibold text-[#101828]">
-              Tempel isi pesan atau tautan yang bikin ragu
+            <label
+              htmlFor="message-textarea"
+              className="mb-2.5 text-[15px] font-semibold text-[#101828]"
+            >
+              Isi pesan atau tautan yang diragukan
             </label>
             <textarea
               ref={textAreaRef}
@@ -258,17 +268,17 @@ export function InputPanel({
                 onTextChange(event.target.value.slice(0, MAX_TEXT_CHARS));
                 if (validationError) onClearValidationError();
               }}
-              placeholder="Contoh: Halo kak, ini foto paketnya silakan dibuka file LIHAT_FOTO_PAKET.apk..."
-              rows={8}
-              className="min-h-[220px] flex-1 resize-y rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] p-4 text-[17px] leading-[1.55] text-[#101828] placeholder:text-[#667085] transition-colors focus:border-[#1D4ED8]"
+              placeholder="Tempel pesan WhatsApp, SMS, email, atau tautan di sini..."
+              rows={5}
+              className="min-h-[168px] max-h-[380px] w-full resize-y rounded-[10px] border border-[#CBD2DC] bg-[#F7F8FA] p-4 text-[17px] leading-[1.55] text-[#101828] placeholder:text-[#667085] transition-colors focus:border-[#1D4ED8] focus:bg-[#FFFFFF]"
             />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={handlePasteFromClipboard}
                   disabled={isLoading}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[#D0D5DD] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-3 text-[15px] font-semibold text-[#1D4ED8] whitespace-nowrap transition-colors hover:bg-[#EEF4FF] disabled:opacity-50 cursor-pointer"
                 >
                   <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
                   Tempel teks
@@ -278,7 +288,7 @@ export function InputPanel({
                     type="button"
                     onClick={() => onTextChange('')}
                     disabled={isLoading}
-                    className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[12px] px-3 text-[15px] font-semibold text-[#475467] whitespace-nowrap transition-colors hover:bg-[#F2F4F7] hover:text-[#101828] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[10px] px-3 text-[15px] font-semibold text-[#475467] whitespace-nowrap transition-colors hover:bg-[#EEF1F5] hover:text-[#101828] disabled:opacity-50 cursor-pointer"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                     Bersihkan
@@ -286,7 +296,7 @@ export function InputPanel({
                 )}
               </div>
               <span className="text-[14px] text-[#475467] tabular-nums">
-                {textInput.length.toLocaleString('id-ID')} / {MAX_TEXT_CHARS.toLocaleString('id-ID')}
+                {textInput.length.toLocaleString('id-ID')}/{MAX_TEXT_CHARS.toLocaleString('id-ID')}
               </span>
             </div>
           </div>
@@ -295,21 +305,23 @@ export function InputPanel({
         {validationError && (
           <p
             role="alert"
-            className="mt-4 rounded-[12px] border border-[#FECDCA] bg-[#FEF3F2] px-4 py-3 text-[15px] font-medium text-[#B42318]"
+            className="mt-4 rounded-[10px] border border-[#F6C7C3] bg-[#FEF3F2] px-4 py-3 text-[15px] font-medium text-[#B42318]"
           >
             {validationError}
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={onSubmit}
-          disabled={isSubmitDisabled}
-          className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-[12px] bg-[#1D4ED8] px-6 text-[18px] font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:bg-[#E4E7EC] disabled:text-[#667085] cursor-pointer"
-        >
-          <Search className="h-5 w-5" aria-hidden="true" />
-          <span>{isLoading ? 'Sedang memeriksa...' : 'Cek Sekarang'}</span>
-        </button>
+        <div className="mt-6 flex flex-wrap items-center justify-end">
+          <button
+            type="button"
+            onClick={onSubmit}
+            disabled={isSubmitDisabled}
+            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-[#1D4ED8] px-8 text-[17px] font-semibold text-white transition-colors hover:bg-[#1E40AF] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#E2E6EC] disabled:text-[#667085] disabled:active:scale-100 sm:w-auto sm:min-w-[220px] cursor-pointer"
+          >
+            <Search className="h-5 w-5" aria-hidden="true" />
+            <span>{isLoading ? 'Sedang memeriksa...' : 'Cek Sekarang'}</span>
+          </button>
+        </div>
       </div>
     </section>
   );

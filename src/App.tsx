@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Header } from './components/Header.tsx';
 import { InputPanel } from './components/InputPanel.tsx';
-import { ResultPanel } from './components/ResultPanel.tsx';
+import { ResultPanel, HowItWorks } from './components/ResultPanel.tsx';
 import { SampleCards } from './components/SampleCards.tsx';
 import { EmergencyModal } from './components/EmergencyModal.tsx';
+import { DecemberSnow } from './components/DecemberSnow.tsx';
 import type {
   AnalysisResult,
   EmergencyTabId,
@@ -40,6 +41,7 @@ export default function App() {
   const [emergencyTab, setEmergencyTab] = useState<EmergencyTabId>('link_data');
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const speakAbortRef = useRef<AbortController | null>(null);
@@ -165,14 +167,14 @@ export default function App() {
           setStatus('error');
           setErrorMessage(
             (data && 'error' in data && data.error) ||
-              'Maaf, pemeriksaan gagal diproses. Silakan tekan Coba Lagi.'
+              'Pemeriksaan belum selesai. Tekan Coba Lagi untuk mengulangi.'
           );
           return;
         }
 
         if (!data || !('riskLevel' in data)) {
           setStatus('error');
-          setErrorMessage('Hasil pemeriksaan tidak lengkap. Silakan tekan Coba Lagi.');
+          setErrorMessage('Hasil pemeriksaan belum lengkap. Tekan Coba Lagi untuk mengulangi.');
           return;
         }
 
@@ -184,7 +186,7 @@ export default function App() {
         }
         setStatus('error');
         setErrorMessage(
-          'Tidak bisa terhubung ke server. Periksa koneksi internetmu lalu tekan Coba Lagi.'
+          'Tidak bisa terhubung ke server. Periksa koneksi internet lalu tekan Coba Lagi.'
         );
       }
     },
@@ -213,6 +215,9 @@ export default function App() {
         text: trimmed,
       });
     }
+    window.requestAnimationFrame(() => {
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   const handleSelectSample = (sample: SampleMessage) => {
@@ -220,10 +225,12 @@ export default function App() {
     setTextInput(sample.message);
     setValidationError(null);
 
-    workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     void runAnalysis({
       mode: 'text',
       text: sample.message,
+    });
+    window.requestAnimationFrame(() => {
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -372,28 +379,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#101828]">
-      <Header
-        onOpenEmergency={() => handleOpenEmergency('link_data')}
-        onResetHome={handleReset}
-      />
+    <div className="relative min-h-screen flex flex-col bg-[#F7F8FA] text-[#101828]">
+      <DecemberSnow visible={status === 'idle'} />
 
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-10 pb-12 sm:px-6 lg:px-8 lg:pt-12">
+      <div className="relative z-10 flex min-h-screen flex-1 flex-col">
+        <Header
+          onOpenEmergency={() => handleOpenEmergency('link_data')}
+          onResetHome={handleReset}
+        />
+
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-14">
         {/* Headline */}
-        <section className="mb-8 max-w-[760px]">
-          <h1 className="text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-[#101828] sm:text-[40px] [text-wrap:balance]">
+        <section className="mx-auto mb-10 max-w-[760px] text-center">
+          <h1 className="text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-[#101828] sm:text-[40px] [text-wrap:balance]">
             Ragu sama pesan itu? Cek dulu.
           </h1>
-          <p className="mt-3 text-[18px] leading-[1.55] text-[#475467]">
-            Kirim screenshot, teks, atau tautan yang mencurigakan — kami bantu jelaskan risikonya dengan bahasa yang tenang dan mudah dipahami.
+          <p className="mx-auto mt-3 max-w-[54ch] text-[18px] leading-[1.55] text-[#475467]">
+            Kirim screenshot, teks, atau tautan yang bikin ragu sebelum kamu mengklik atau membalas.
           </p>
         </section>
 
-        {/* Two-column workspace */}
-        <div
-          ref={workspaceRef}
-          className="grid scroll-mt-6 grid-cols-1 items-stretch gap-6 lg:grid-cols-2"
-        >
+        {/* Expanded full-width input card */}
+        <div ref={workspaceRef} className="scroll-mt-6">
           <InputPanel
             mode={inputMode}
             onModeChange={(nextMode) => {
@@ -414,7 +421,10 @@ export default function App() {
             onClearValidationError={() => setValidationError(null)}
             textAreaRef={textAreaRef}
           />
+        </div>
 
+        {/* Full-width result card appears below input card when checking/done */}
+        <div ref={resultRef} className="scroll-mt-6">
           <ResultPanel
             status={status}
             result={result}
@@ -434,16 +444,19 @@ export default function App() {
           />
         </div>
 
-        {/* Sample cards */}
+        {/* Sample examples above Cara kerja */}
         <SampleCards
           onSelectSample={handleSelectSample}
           disabled={status === 'loading'}
         />
+
+        {/* Horizontal 3-column Cara kerja below Coba contoh */}
+        <HowItWorks />
       </main>
 
-      {/* Privacy disclosure footer */}
-      <footer className="mt-auto border-t border-[#E4E7EC] bg-[#FFFFFF]">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
+      {/* Open privacy disclosure footer */}
+      <footer className="mt-auto w-full bg-[#F7F8FA]">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-[#E2E6EC] px-4 py-6 sm:px-6 lg:px-8">
           <p className="inline-flex items-start gap-2.5 text-[15px] leading-[1.5] text-[#475467]">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#475467]" aria-hidden="true" />
             <span>
@@ -451,10 +464,11 @@ export default function App() {
             </span>
           </p>
           <p className="text-[14px] text-[#475467]">
-            Cek Dulu · Jangan pernah bagikan PIN atau OTP ke siapa pun.
+            Jangan pernah bagikan PIN atau OTP kepada siapa pun.
           </p>
         </div>
       </footer>
+      </div>
 
       <EmergencyModal
         isOpen={emergencyOpen}

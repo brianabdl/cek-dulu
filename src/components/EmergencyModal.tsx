@@ -75,13 +75,13 @@ export function EmergencyModal({
         setCopiedValue((prev) => (prev === value ? null : prev));
       }, 1800);
     } catch {
-      // Ignore clipboard failure silently.
+      // Clipboard blocked silently.
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#101828]/40"
+      className="fixed inset-0 z-50 flex justify-end bg-[#101828]/45"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -93,15 +93,15 @@ export function EmergencyModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="emergency-modal-title"
-        className="flex h-full w-full max-w-[600px] flex-col bg-[#FFFFFF] border-l border-[#E4E7EC]"
+        className="animate-drawer flex h-full w-full max-w-[600px] flex-col border-l border-[#E2E6EC] bg-[#FFFFFF]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#E4E7EC] px-6 py-4">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E2E6EC] px-6 py-4">
+          <div className="flex min-w-0 items-center gap-2.5">
             <ShieldAlert className="h-6 w-6 shrink-0 text-[#B42318]" aria-hidden="true" />
             <h2
               id="emergency-modal-title"
-              className="truncate text-[22px] font-bold tracking-[-0.015em] text-[#101828]"
+              className="truncate text-[22px] font-bold tracking-[-0.02em] text-[#101828]"
             >
               Panduan Darurat
             </h2>
@@ -111,7 +111,7 @@ export function EmergencyModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup panduan darurat"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] text-[#475467] transition-colors hover:bg-[#F2F4F7] hover:text-[#101828] cursor-pointer"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] text-[#475467] transition-colors hover:bg-[#EEF1F5] hover:text-[#101828] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -119,15 +119,15 @@ export function EmergencyModal({
 
         {/* Scrollable body */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
-          <p className="text-[16px] text-[#475467]">
+          <p className="text-[16px] leading-[1.5] text-[#475467]">
             Pilih kejadian yang paling dekat dengan situasi kamu sekarang.
           </p>
 
-          {/* Situation tabs */}
+          {/* Editorial underline tabs */}
           <div
             role="tablist"
             aria-label="Pilih situasi darurat"
-            className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3"
+            className="mt-5 flex flex-wrap gap-x-6 border-b border-[#E2E6EC]"
           >
             {EMERGENCY_SECTIONS.map((section) => {
               const selected = section.id === activeTab;
@@ -138,34 +138,41 @@ export function EmergencyModal({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onTabChange(section.id)}
-                  className={`min-h-[48px] rounded-[12px] border px-3 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${
+                  className={`relative min-h-[48px] pb-3 pt-1 text-[15px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                      : 'border-[#E4E7EC] bg-[#FFFFFF] text-[#475467] hover:bg-[#F7F8FA] hover:text-[#101828]'
+                      ? 'text-[#1D4ED8]'
+                      : 'text-[#475467] hover:text-[#101828]'
                   }`}
                 >
                   {section.tabLabel}
+                  {selected && (
+                    <span
+                      className="absolute right-0 bottom-[-1px] left-0 h-[2px] bg-[#1D4ED8]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Steps */}
-          <div className="mt-6 rounded-[12px] border border-[#E4E7EC] bg-[#F7F8FA] p-5">
-            <h3 className="text-[19px] font-bold text-[#101828]">{currentSection.heading}</h3>
-            <p className="mt-1 text-[15px] text-[#475467]">{currentSection.intro}</p>
+          {/* Steps directly on quiet tint */}
+          <div className="mt-6 rounded-[10px] bg-[#F7F8FA] p-5">
+            <h3 className="text-[19px] font-bold tracking-[-0.01em] text-[#101828]">
+              {currentSection.heading}
+            </h3>
+            <p className="mt-1 text-[15px] leading-[1.5] text-[#475467]">
+              {currentSection.intro}
+            </p>
 
             <ol className="mt-4 space-y-3">
               {currentSection.steps.map((step, idx) => (
                 <li
                   key={`${currentSection.id}-${idx}`}
-                  className="flex items-start gap-3 text-[16px] leading-[1.5] text-[#101828]"
+                  className="grid grid-cols-[1.5rem_1fr] gap-2.5 text-[16px] leading-[1.5] text-[#101828]"
                 >
-                  <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] border border-[#D0D5DD] text-[13px] font-bold text-[#101828] tabular-nums"
-                    aria-hidden="true"
-                  >
-                    {idx + 1}
+                  <span className="font-bold text-[#1D4ED8] tabular-nums" aria-hidden="true">
+                    {idx + 1}.
                   </span>
                   <span>{step}</span>
                 </li>
@@ -173,29 +180,26 @@ export function EmergencyModal({
             </ol>
           </div>
 
-          {/* Official Indonesian reporting channels */}
+          {/* Official Indonesian reporting channels as open hairline ledger */}
           <div className="mt-8">
-            <h3 className="text-[19px] font-bold text-[#101828]">
+            <h3 className="text-[19px] font-bold tracking-[-0.01em] text-[#101828]">
               Jalur pelaporan resmi di Indonesia
             </h3>
-            <p className="mt-1 text-[15px] text-[#475467]">
-              Selalu periksa ulang alamat situs sebelum mengisi data karena penipu kadang meniru halaman resmi.
+            <p className="mt-1 text-[15px] leading-[1.5] text-[#475467]">
+              Periksa ulang alamat situs sebelum mengisi data karena penipu kadang meniru halaman resmi.
             </p>
 
-            <div className="mt-4 space-y-4">
+            <div className="mt-4 divide-y divide-[#E2E6EC] border-t border-b border-[#E2E6EC]">
               {OFFICIAL_CHANNELS.map((channel) => (
-                <div
-                  key={channel.id}
-                  className="rounded-[12px] border border-[#E4E7EC] bg-[#FFFFFF] p-5"
-                >
+                <div key={channel.id} className="py-5">
                   <h4 className="text-[17px] font-bold text-[#101828]">{channel.organization}</h4>
                   <p className="mt-1 text-[15px] text-[#475467]">{channel.purpose}</p>
 
-                  <dl className="mt-3 divide-y divide-[#E4E7EC]">
+                  <dl className="mt-3 space-y-2">
                     {channel.details.map((detail) => (
                       <div
                         key={`${channel.id}-${detail.label}`}
-                        className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                        className="flex flex-wrap items-center justify-between gap-2 py-1"
                       >
                         <div>
                           <dt className="text-[13px] text-[#475467]">{detail.label}</dt>
@@ -219,17 +223,17 @@ export function EmergencyModal({
                         <button
                           type="button"
                           onClick={() => handleCopy(detail.value)}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#D0D5DD] bg-[#FFFFFF] px-3 text-[14px] font-semibold text-[#101828] whitespace-nowrap transition-colors hover:bg-[#F7F8FA] cursor-pointer"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-semibold text-[#475467] whitespace-nowrap transition-colors hover:bg-[#EEF1F5] hover:text-[#101828] cursor-pointer"
                           aria-label={`Salin ${detail.label}`}
                         >
                           {copiedValue === detail.value ? (
                             <>
                               <Check className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
-                              <span>Tersalin</span>
+                              <span className="text-[#1D4ED8]">Tersalin</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="h-4 w-4 text-[#475467]" aria-hidden="true" />
+                              <Copy className="h-4 w-4" aria-hidden="true" />
                               <span>Salin</span>
                             </>
                           )}
@@ -244,11 +248,11 @@ export function EmergencyModal({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[#E4E7EC] px-6 py-4">
+        <div className="border-t border-[#E2E6EC] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[12px] bg-[#1D4ED8] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#1E40AF] cursor-pointer"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] bg-[#1D4ED8] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#1E40AF] cursor-pointer"
           >
             Kembali ke Cek Dulu
           </button>

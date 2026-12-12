@@ -126,7 +126,7 @@ export interface OfficialChannel {
 export const OFFICIAL_CHANNELS: OfficialChannel[] = [
   {
     id: 'ojk-iasc',
-    organization: 'OJK & Indonesia Anti-Scam Centre (IASC)',
+    organization: 'OJK dan Indonesia Anti-Scam Centre (IASC)',
     purpose: 'Lapor penipuan transaksi keuangan, rekening bank, dan e-wallet.',
     details: [
       { label: 'Website IASC', value: 'iasc.ojk.go.id', href: 'https://iasc.ojk.go.id' },
@@ -137,7 +137,7 @@ export const OFFICIAL_CHANNELS: OfficialChannel[] = [
   },
   {
     id: 'cekrekening',
-    organization: 'CekRekening — Kemenkomdigi',
+    organization: 'CekRekening Kemenkomdigi',
     purpose: 'Periksa atau laporkan nomor rekening dan e-wallet yang terindikasi penipuan.',
     details: [
       { label: 'Website resmi', value: 'cekrekening.id', href: 'https://cekrekening.id' },
@@ -145,7 +145,7 @@ export const OFFICIAL_CHANNELS: OfficialChannel[] = [
   },
   {
     id: 'aduannomor',
-    organization: 'Aduan Nomor — Kemenkomdigi',
+    organization: 'Aduan Nomor Kemenkomdigi',
     purpose: 'Laporkan nomor telepon atau WhatsApp yang dipakai untuk penipuan.',
     details: [
       { label: 'Website resmi', value: 'aduannomor.id', href: 'https://aduannomor.id' },

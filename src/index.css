@@ -7,24 +7,24 @@
   --color-surface: #ffffff;
   --color-ink: #101828;
   --color-ink-muted: #475467;
-  --color-border-soft: #e4e7ec;
-  --color-border-strong: #d0d5dd;
+  --color-border-soft: #e2e6ec;
+  --color-border-strong: #cbd2dc;
 
   --color-brand: #1d4ed8;
   --color-brand-hover: #1e40af;
-  --color-brand-soft: #eff6ff;
+  --color-brand-soft: #eef4ff;
 
   --color-risk-high: #b42318;
   --color-risk-high-soft: #fef3f2;
-  --color-risk-high-border: #fecdca;
+  --color-risk-high-border: #f6c7c3;
 
   --color-risk-caution: #b54708;
   --color-risk-caution-soft: #fffaeb;
-  --color-risk-caution-border: #fedf89;
+  --color-risk-caution-border: #f5d993;
 
   --color-risk-neutral: #475467;
-  --color-risk-neutral-soft: #f2f4f7;
-  --color-risk-neutral-border: #d0d5dd;
+  --color-risk-neutral-soft: #eef1f5;
+  --color-risk-neutral-border: #cbd2dc;
 }
 
 @layer base {
@@ -34,6 +34,8 @@
     background-color: #f7f8fa;
     color: #101828;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
@@ -48,6 +50,38 @@
   *:focus-visible {
     outline: 3px solid #1d4ed8;
     outline-offset: 2px;
+  }
+}
+
+@keyframes verdict-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0.9;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .animate-verdict {
+    animation: verdict-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-drawer {
+    animation: drawer-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
