@@ -1,0 +1,6 @@
+{
+  "name": "Cek Dulu",
+  "description": "Pemeriksa pesan, screenshot, dan tautan mencurigakan untuk membantu masyarakat Indonesia mengenali penipuan online dengan tenang dan jelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
