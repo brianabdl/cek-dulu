@@ -11,6 +11,7 @@ import {
   LifeBuoy,
   Loader2,
   RefreshCw,
+  ArrowLeft,
 } from 'lucide-react';
 import type { AnalysisResult, EmergencyTabId, RiskLevel } from '../types.ts';
 import { RISK_VISUALS } from '../data/content.ts';
@@ -20,6 +21,7 @@ interface ResultPanelProps {
   result: AnalysisResult | null;
   errorMessage: string | null;
   onRetry: () => void;
+  onBack: () => void;
   onReset: () => void;
   onOpenEmergency: (tab: EmergencyTabId) => void;
   onToggleSpeak: () => void;
@@ -122,6 +124,7 @@ export function ResultPanel({
   result,
   errorMessage,
   onRetry,
+  onBack,
   onReset,
   onOpenEmergency,
   onToggleSpeak,
@@ -136,12 +139,24 @@ export function ResultPanel({
 
   if (status === 'loading') {
     return (
-      <section
-        aria-live="polite"
-        aria-busy="true"
-        aria-label="Sedang memeriksa pesan"
-        className="mx-auto mt-8 flex w-full max-w-[760px] flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF]"
-      >
+      <div className="mx-auto w-full max-w-[760px]">
+        <div className="mb-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-2 text-[15px] font-semibold text-[#475467] transition-colors hover:text-[#101828] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Batalkan dan kembali</span>
+          </button>
+        </div>
+
+        <section
+          aria-live="polite"
+          aria-busy="true"
+          aria-label="Sedang memeriksa pesan"
+          className="flex w-full flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF]"
+        >
         <div className="flex items-center gap-3 border-b border-[#E2E6EC] bg-[#F7F8FA] px-6 py-5 text-[17px] font-semibold text-[#1D4ED8] sm:px-8">
           <Loader2 className="h-5 w-5 animate-spin shrink-0" aria-hidden="true" />
           <span>Sedang memeriksa...</span>
@@ -165,16 +180,29 @@ export function ResultPanel({
           </div>
         </div>
       </section>
+      </div>
     );
   }
 
   if (status === 'error' || !result) {
     return (
-      <section
-        role="alert"
-        aria-label="Pemeriksaan gagal"
-        className="mx-auto mt-8 flex w-full max-w-[760px] flex-col items-start rounded-[12px] border border-[#F6C7C3] bg-[#FFFFFF] p-6 sm:p-8 animate-verdict"
-      >
+      <div className="mx-auto w-full max-w-[760px]">
+        <div className="mb-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-2 text-[15px] font-semibold text-[#475467] transition-colors hover:text-[#101828] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Kembali</span>
+          </button>
+        </div>
+
+        <section
+          role="alert"
+          aria-label="Pemeriksaan gagal"
+          className="flex w-full flex-col items-start rounded-[12px] border border-[#F6C7C3] bg-[#FFFFFF] p-6 sm:p-8 animate-verdict"
+        >
         <AlertTriangle
           className="mb-4 h-8 w-8 text-[#B42318]"
           strokeWidth={2}
@@ -205,6 +233,7 @@ export function ResultPanel({
           </button>
         </div>
       </section>
+      </div>
     );
   }
 
@@ -212,11 +241,23 @@ export function ResultPanel({
   const emergencyTab = result.recommendedEmergencyTab;
 
   return (
-    <section
-      aria-live="polite"
-      aria-label={`Hasil pemeriksaan: ${result.riskLabel}`}
-      className="mx-auto mt-8 flex w-full max-w-[760px] flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF] animate-verdict"
-    >
+    <div className="mx-auto w-full max-w-[760px]">
+      <div className="mb-3">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-2 text-[15px] font-semibold text-[#1D4ED8] transition-colors hover:bg-[#EEF4FF] cursor-pointer"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Kembali</span>
+        </button>
+      </div>
+
+      <section
+        aria-live="polite"
+        aria-label={`Hasil pemeriksaan: ${result.riskLabel}`}
+        className="flex w-full flex-col overflow-hidden rounded-[12px] border border-[#E2E6EC] bg-[#FFFFFF] animate-verdict"
+      >
       {/* 1. Full-bleed verdict banner */}
       <div
         className="border-b px-6 py-6 sm:px-8"
@@ -372,5 +413,6 @@ export function ResultPanel({
         </button>
       </div>
     </section>
+    </div>
   );
 }

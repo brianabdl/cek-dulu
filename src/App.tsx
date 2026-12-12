@@ -41,7 +41,6 @@ export default function App() {
   const [emergencyTab, setEmergencyTab] = useState<EmergencyTabId>('link_data');
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
-  const resultRef = useRef<HTMLDivElement | null>(null);
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const speakAbortRef = useRef<AbortController | null>(null);
@@ -216,7 +215,7 @@ export default function App() {
       });
     }
     window.requestAnimationFrame(() => {
-      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -230,7 +229,7 @@ export default function App() {
       text: sample.message,
     });
     window.requestAnimationFrame(() => {
-      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -240,6 +239,18 @@ export default function App() {
     } else {
       handleSubmit();
     }
+  };
+
+  const handleBack = () => {
+    abortControllerRef.current?.abort();
+    stopAndClearAudio(true);
+    setResult(null);
+    setErrorMessage(null);
+    setCopiedWarning(false);
+    setStatus('idle');
+    window.requestAnimationFrame(() => {
+      workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   const handleReset = () => {
@@ -399,49 +410,49 @@ export default function App() {
           </p>
         </section>
 
-        {/* Expanded full-width input card */}
+        {/* Single card slot: InputPanel is replaced in-place while checking or showing result */}
         <div ref={workspaceRef} className="scroll-mt-6">
-          <InputPanel
-            mode={inputMode}
-            onModeChange={(nextMode) => {
-              setInputMode(nextMode);
-              setValidationError(null);
-            }}
-            imageInput={imageInput}
-            onSelectImageFile={handleSelectImageFile}
-            onClearImage={() => {
-              setImageInput(null);
-              setValidationError(null);
-            }}
-            textInput={textInput}
-            onTextChange={setTextInput}
-            onSubmit={handleSubmit}
-            isLoading={status === 'loading'}
-            validationError={validationError}
-            onClearValidationError={() => setValidationError(null)}
-            textAreaRef={textAreaRef}
-          />
-        </div>
-
-        {/* Full-width result card appears below input card when checking/done */}
-        <div ref={resultRef} className="scroll-mt-6">
-          <ResultPanel
-            status={status}
-            result={result}
-            errorMessage={errorMessage}
-            onRetry={handleRetry}
-            onReset={handleReset}
-            onOpenEmergency={handleOpenEmergency}
-            onToggleSpeak={() => {
-              void handleToggleSpeak();
-            }}
-            speakState={speakState}
-            speakError={speakError}
-            onCopyWarning={() => {
-              void handleCopyWarning();
-            }}
-            copiedWarning={copiedWarning}
-          />
+          {status === 'idle' ? (
+            <InputPanel
+              mode={inputMode}
+              onModeChange={(nextMode) => {
+                setInputMode(nextMode);
+                setValidationError(null);
+              }}
+              imageInput={imageInput}
+              onSelectImageFile={handleSelectImageFile}
+              onClearImage={() => {
+                setImageInput(null);
+                setValidationError(null);
+              }}
+              textInput={textInput}
+              onTextChange={setTextInput}
+              onSubmit={handleSubmit}
+              isLoading={false}
+              validationError={validationError}
+              onClearValidationError={() => setValidationError(null)}
+              textAreaRef={textAreaRef}
+            />
+          ) : (
+            <ResultPanel
+              status={status}
+              result={result}
+              errorMessage={errorMessage}
+              onRetry={handleRetry}
+              onBack={handleBack}
+              onReset={handleReset}
+              onOpenEmergency={handleOpenEmergency}
+              onToggleSpeak={() => {
+                void handleToggleSpeak();
+              }}
+              speakState={speakState}
+              speakError={speakError}
+              onCopyWarning={() => {
+                void handleCopyWarning();
+              }}
+              copiedWarning={copiedWarning}
+            />
+          )}
         </div>
 
         {/* Sample examples above Cara kerja */}
