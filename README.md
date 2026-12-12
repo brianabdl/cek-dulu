@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/assets/aistudio/cek-dulu-icon_19a238dc.png" alt="Ikon Cek Dulu" width="72" height="72" />
+
 # Cek Dulu
 
 Pemeriksa pesan, screenshot, dan tautan mencurigakan berbahasa Indonesia.
